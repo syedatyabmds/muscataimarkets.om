@@ -42,8 +42,10 @@ rsync -az --delete /home/ubuntu/work_area/muscataimarkets.om/ \
 
 ## Branch protection
 
-`main` is protected: a pull request is required and **one approving review** is
-needed before merging. The repository owner (admin) can bypass the review
+`main` is protected: a pull request is required and **one approving review from a
+code owner** is needed before merging. The code owners for all files are
+`@syedatyabmds` and `@ibadkhan-io` (see `.github/CODEOWNERS`); either one is
+enough, but nobody can approve their own pull request. The repository owner (admin) can bypass the review
 requirement and merge without waiting, but direct pushes by non-admins are refused.
 
 ## Contributing
