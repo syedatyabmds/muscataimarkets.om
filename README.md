@@ -13,7 +13,6 @@ edit it by hand, edit here and deploy.
 ├── index.html
 ├── styles.css
 ├── script.js
-├── portfolio-data.js
 ├── assets/
 │   ├── clients/       # client logos
 │   ├── portfolio/     # project images
