@@ -1,0 +1,41 @@
+/* Enquiry form pages. Loaded after styles.css and uses its brand variables. */
+
+body { color-scheme: dark; }
+
+.form-label { display: block; margin-bottom: 0.5rem; font-size: 0.95rem; font-weight: 600; }
+.form-required { color: var(--bronze-soft); }
+
+/* 16px stops iOS zooming in when a field is focused. */
+.enquiry-form .input-field { font-size: 1rem; min-height: 3.1rem; }
+.enquiry-form textarea.input-field { min-height: 9rem; resize: vertical; }
+.enquiry-form .input-field:focus-visible,
+.choice input:focus-visible,
+.text-btn:focus-visible { outline: 2px solid var(--bronze-soft); outline-offset: 2px; }
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.choice:hover { border-color: var(--border-lit); }
+.choice:has(input:checked) { border-color: var(--bronze); background: rgba(186, 143, 105, 0.14); }
+.choice input { flex: none; width: 1.15rem; height: 1.15rem; margin-top: 0.15rem; accent-color: var(--bronze); }
+
+.text-btn { min-height: 2.75rem; color: rgba(255, 255, 255, 0.7); text-decoration: underline; text-underline-offset: 4px; }
+.text-btn:hover { color: #fff; }
+
+.field-error { margin-top: 0.45rem; font-size: 0.875rem; color: #ffb4a6; }
+.field-error:empty { display: none; }
+.enquiry-form .input-field[aria-invalid="true"],
+fieldset[aria-invalid="true"] .choice { border-color: #ffb4a6; }
+
+.form-notice { padding: 1rem 1.15rem; border: 1px solid #ffb4a6; border-radius: 0.8rem; background: rgba(255, 180, 166, 0.1); }
+.form-notice a { text-decoration: underline; }
+.btn[disabled] { opacity: 0.6; cursor: wait; }
