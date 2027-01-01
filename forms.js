@@ -78,13 +78,16 @@ form.addEventListener('submit', async (e) => {
     return;
   }
 
+  // AbortController rather than AbortSignal.timeout, which iOS 15 lacks.
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), SEND_TIMEOUT_MS);
   submitBtn.disabled = true;
   try {
     const response = await fetch(form.action, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(readForm()),
-      signal: AbortSignal.timeout(SEND_TIMEOUT_MS)
+      signal: controller.signal
     });
     if (response.status !== 201) throw new Error(`Unexpected status ${response.status}`);
     form.reset();
@@ -95,6 +98,7 @@ form.addEventListener('submit', async (e) => {
     notice.hidden = false;
     notice.focus();
   } finally {
+    clearTimeout(timer);
     submitBtn.disabled = false;
   }
 });
