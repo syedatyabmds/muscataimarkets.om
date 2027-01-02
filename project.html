@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Consultation | Muscat AI Markets</title>
+  <meta name="description" content="Tell us about your project, current challenges and desired outcomes." />
+  <meta name="theme-color" content="#104c5a" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/brand/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+
+  <script src="assets/vendor/tailwind.js"></script>
+  <link rel="stylesheet" href="assets/vendor/plus-jakarta-sans.css">
+  <link rel="stylesheet" href="assets/vendor/fontawesome.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="forms.css">
+</head>
+<body class="text-white antialiased">
+
+  <!-- Same page-wide network background as the homepage (see script.js) -->
+  <div id="site-topology" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <header class="site-header fixed top-0 left-0 w-full z-50 px-6 md:px-12 py-3 flex items-center justify-between backdrop-blur-md">
+    <a href="index.html" class="brand-logo" aria-label="Muscat AI Markets home"><img src="assets/brand/logo-horizontal-white.png" width="720" height="157" alt="Muscat AI Markets — اسواق مسقط للذكاء الاصطناعي"></a>
+    <nav class="hidden md:flex items-center gap-8 text-sm text-white/70">
+      <a href="index.html#home" class="hover:text-white transition">Home</a>
+      <a href="index.html#solutions" class="hover:text-white transition">Solutions</a>
+      <a href="index.html#projects" class="hover:text-white transition">Projects</a>
+      <a href="index.html#about" class="hover:text-white transition">About Us</a>
+      <a href="index.html#contact" class="hover:text-white transition">Contact</a>
+    </nav>
+    <button class="menu-btn md:hidden w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 transition flex items-center justify-center" aria-label="Menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </header>
+
+  <main class="px-4 md:px-12 pt-32 pb-16 max-w-4xl mx-auto">
+    <a href="index.html" class="text-btn inline-flex items-center gap-2 text-sm"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to website</a>
+    <h1 class="display-sm mt-4">Project Consultation</h1>
+    <p class="text-white/70 mt-4">Tell us about your project, current challenges and desired outcomes.</p>
+    <p class="text-white/70 mt-2">Please do not include confidential information or restricted organizational data.</p>
+
+    <div class="contact-form mt-8">
+      <form class="enquiry-form" method="post" action="/muscataimarkets/forms/project-consultation" novalidate>
+        <p class="text-sm text-white/70 mb-6"><span class="form-required">*</span> Indicates required question</p>
+        <noscript><p class="form-notice mb-6">This form needs JavaScript. Please reach us on <a href="https://wa.me/96877739395">WhatsApp</a> instead.</p></noscript>
+        <div class="grid sm:grid-cols-2 gap-6">
+          <div data-field>
+            <label class="form-label" for="full_name">Full Name <span class="form-required" aria-hidden="true">*</span></label>
+            <input class="input-field" type="text" id="full_name" name="full_name" maxlength="200" autocomplete="name" required aria-describedby="full_name-error">
+            <p class="field-error" id="full_name-error"></p>
+          </div>
+          <div data-field>
+            <label class="form-label" for="organization_name">Organization Name <span class="form-required" aria-hidden="true">*</span></label>
+            <input class="input-field" type="text" id="organization_name" name="organization_name" maxlength="200" autocomplete="organization" required aria-describedby="organization_name-error">
+            <p class="field-error" id="organization_name-error"></p>
+          </div>
+          <div data-field>
+            <label class="form-label" for="job_title">Job Title / Designation <span class="form-required" aria-hidden="true">*</span></label>
+            <input class="input-field" type="text" id="job_title" name="job_title" maxlength="200" autocomplete="organization-title" required aria-describedby="job_title-error">
+            <p class="field-error" id="job_title-error"></p>
+          </div>
+          <div data-field>
+            <label class="form-label" for="work_email">Work Email <span class="form-required" aria-hidden="true">*</span></label>
+            <input class="input-field" type="email" id="work_email" name="work_email" maxlength="254" autocomplete="email" required aria-describedby="work_email-error">
+            <p class="field-error" id="work_email-error"></p>
+          </div>
+          <div data-field class="sm:col-span-2">
+            <label class="form-label" for="contact_number">Contact Number (with country code)</label>
+            <input class="input-field" type="tel" id="contact_number" name="contact_number" maxlength="40" autocomplete="tel" aria-describedby="contact_number-error">
+            <p class="field-error" id="contact_number-error"></p>
+          </div>
+          <div data-field class="sm:col-span-2">
+            <label class="form-label" for="industry">Industry <span class="form-required" aria-hidden="true">*</span></label>
+            <select class="input-field" id="industry" name="industry" required aria-describedby="industry-error">
+              <option value="">Choose</option>
+              <option>Government &amp; Public Institutions</option>
+              <option>Government Linked Organizations</option>
+              <option>Enterprise &amp; Private Sector</option>
+              <option>Oil &amp; Gas</option>
+              <option>Healthcare</option>
+              <option>Fintech &amp; Financial Services</option>
+              <option>Manpower &amp; Workforce Management</option>
+              <option>Logistics</option>
+              <option>Infrastructure</option>
+              <option>Other</option>
+            </select>
+            <p class="field-error" id="industry-error"></p>
+          </div>
+          <fieldset data-field="list" data-required="Choose at least one option." class="sm:col-span-2" aria-describedby="services-error">
+            <legend class="form-label">Services of Interest <span class="form-required" aria-hidden="true">*</span></legend>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <label class="choice"><input type="checkbox" id="services-1" name="services" value="AI &amp; Intelligent Automation"><span>AI &amp; Intelligent Automation</span></label>
+              <label class="choice"><input type="checkbox" id="services-2" name="services" value="Enterprise Systems &amp; Business Management"><span>Enterprise Systems &amp; Business Management</span></label>
+              <label class="choice"><input type="checkbox" id="services-3" name="services" value="Software Engineering &amp; Architecture"><span>Software Engineering &amp; Architecture</span></label>
+              <label class="choice"><input type="checkbox" id="services-4" name="services" value="Web, Mobile &amp; Digital Commerce"><span>Web, Mobile &amp; Digital Commerce</span></label>
+              <label class="choice"><input type="checkbox" id="services-5" name="services" value="Data Management &amp; Governance"><span>Data Management &amp; Governance</span></label>
+              <label class="choice"><input type="checkbox" id="services-6" name="services" value="Business Intelligence &amp; Decision Support"><span>Business Intelligence &amp; Decision Support</span></label>
+              <label class="choice"><input type="checkbox" id="services-7" name="services" value="Systems Integration &amp; Cloud Infrastructure"><span>Systems Integration &amp; Cloud Infrastructure</span></label>
+              <label class="choice"><input type="checkbox" id="services-8" name="services" value="Digital Transformation &amp; Technology Consulting"><span>Digital Transformation &amp; Technology Consulting</span></label>
+              <label class="choice"><input type="checkbox" id="services-9" name="services" value="Industry &amp; Startup Solutions"><span>Industry &amp; Startup Solutions</span></label>
+              <label class="choice"><input type="checkbox" id="services-10" name="services" value="System Optimization &amp; Technical Support"><span>System Optimization &amp; Technical Support</span></label>
+              <label class="choice"><input type="checkbox" id="services-11" name="services" value="Not sure yet"><span>Not sure yet</span></label>
+            </div>
+            <p class="field-error" id="services-error"></p>
+          </fieldset>
+          <div data-field class="sm:col-span-2">
+            <label class="form-label" for="requirements">Project Requirements / Business Challenge <span class="form-required" aria-hidden="true">*</span></label>
+            <textarea class="input-field" id="requirements" name="requirements" rows="5" maxlength="5000" required aria-describedby="requirements-error"></textarea>
+            <p class="field-error" id="requirements-error"></p>
+          </div>
+          <div data-field>
+            <label class="form-label" for="project_stage">Project Stage</label>
+            <select class="input-field" id="project_stage" name="project_stage" aria-describedby="project_stage-error">
+              <option value="">Choose</option>
+              <option>Exploring options</option>
+              <option>Planning</option>
+              <option>Procurement / RFP</option>
+              <option>Ready for implementation</option>
+              <option>Existing system modernization</option>
+            </select>
+            <p class="field-error" id="project_stage-error"></p>
+          </div>
+          <div data-field>
+            <label class="form-label" for="expected_timeline">Expected Timeline</label>
+            <select class="input-field" id="expected_timeline" name="expected_timeline" aria-describedby="expected_timeline-error">
+              <option value="">Choose</option>
+              <option>Within 1 month</option>
+              <option>1-3 months</option>
+              <option>3-6 months</option>
+              <option>More than 6 months</option>
+              <option>Not decided</option>
+            </select>
+            <p class="field-error" id="expected_timeline-error"></p>
+          </div>
+          <div data-field class="sm:col-span-2">
+            <label class="form-label" for="estimated_budget">Estimated Budget (OMR)</label>
+            <select class="input-field" id="estimated_budget" name="estimated_budget" aria-describedby="estimated_budget-error">
+              <option value="">Choose</option>
+              <option>Under 5,000</option>
+              <option>5,000-20,000</option>
+              <option>20,001-50,000</option>
+              <option>Above 50,000</option>
+              <option>Not decided</option>
+              <option>Prefer not to disclose</option>
+            </select>
+            <p class="field-error" id="estimated_budget-error"></p>
+          </div>
+          <fieldset data-field data-required="Please agree to be contacted so we can reply." class="sm:col-span-2" aria-describedby="consent-error">
+            <legend class="form-label">Permission to contact <span class="form-required" aria-hidden="true">*</span></legend>
+            <label class="choice"><input type="checkbox" id="consent" name="consent" required><span>I agree to be contacted regarding this enquiry.</span></label>
+            <p class="field-error" id="consent-error"></p>
+          </fieldset>
+        </div>
+        <div class="form-notice mt-6" role="alert" tabindex="-1" hidden>
+          Your enquiry was not sent. Everything you typed is still here, so please try again, or reach us on <a href="https://wa.me/96877739395" target="_blank" rel="noopener">WhatsApp</a>.
+        </div>
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <button type="submit" class="btn btn-primary">Submit <i class="fa-solid fa-arrow-right ml-2" aria-hidden="true"></i></button>
+          <button type="reset" class="text-btn">Clear form</button>
+        </div>
+      </form>
+      <div id="thank-you" tabindex="-1" hidden>
+        <h2 class="text-2xl font-bold">Thank you</h2>
+        <p class="text-white/70 mt-3">Your enquiry has been received. We will contact you using the details you gave us.</p>
+        <a href="index.html" class="btn btn-primary mt-6 inline-flex">Back to website</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer px-6 md:px-12 py-12 text-sm text-white/60">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-6">
+      <div>
+        <img class="footer-logo" src="assets/brand/logo-vertical-white.png" width="420" height="347" alt="Muscat AI Markets">
+        <p class="mt-4 max-w-md">Muscat AI Markets LLC is an Oman based technology company focused on artificial intelligence, enterprise software, data and digital infrastructure. Part of Muscat Investment Markets LLC.</p>
+      </div>
+      <div class="flex flex-col gap-6 md:items-end">
+        <div class="flex gap-6 flex-wrap">
+          <a href="index.html#home" class="hover:text-[#d6b48f]">Home</a>
+          <a href="index.html#about" class="hover:text-[#d6b48f]">About Us</a>
+          <a href="index.html#solutions" class="hover:text-[#d6b48f]">Solutions</a>
+          <a href="index.html#projects" class="hover:text-[#d6b48f]">Projects</a>
+          <a href="index.html#contact" class="hover:text-[#d6b48f]">Contact</a>
+        </div>
+        <div class="flex gap-6 flex-wrap">
+          <a href="tel:+96877739395" class="hover:text-[#d6b48f]">+968 7773 9395</a>
+          <a href="mailto:connect@muscataimarkets.om" class="hover:text-[#d6b48f]">connect@muscataimarkets.om</a>
+        </div>
+        <div class="flex gap-3">
+          <a class="contact-icon" href="https://www.linkedin.com/company/muscat-ai-markets-llc/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+          <a class="contact-icon" href="https://www.instagram.com/muscataimarkets.om" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto mt-8 text-xs text-white/30">© Muscat AI Markets LLC. All rights reserved.</div>
+  </footer>
+
+  <!-- script.js runs the shared background, header and mobile menu -->
+  <script src="assets/vendor/aos.js"></script>
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="assets/vendor/vanta.net.min.js"></script>
+  <script src="script.js"></script>
+  <script src="forms.js"></script>
+</body>
+</html>

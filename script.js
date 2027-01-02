@@ -511,19 +511,3 @@ if (menuBtn && navLinks) {
     link.addEventListener('click', () => navLinks.classList.remove('mobile-open'));
   });
 }
-
-// Contact form submission
-const contactForm = document.querySelector('#contact form');
-if (contactForm) {
-  contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = contactForm.querySelector('[type="text"]').value.trim();
-    const email = contactForm.querySelector('[type="email"]').value.trim();
-    if (!name || !email) {
-      alert('Please fill in your name and email.');
-      return;
-    }
-    alert('Thank you for your message! We will get back to you within 24 hours.');
-    contactForm.reset();
-  });
-}
