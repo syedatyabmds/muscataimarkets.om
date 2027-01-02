@@ -46,7 +46,16 @@ Then start the API with `docker compose up -d --wait`.
 
 Merging a change in `backend/` into `main` runs the tests, builds the image and sends it
 to `deploy/deploy.sh` on the server. If the new version is not healthy, the script
-starts the one before it again. The script keeps both, as `latest` and `previous`.
+starts the one before it again. The script keeps both, as `latest` and `previous`, each
+also tagged with its version. To see them: `docker image ls muscat-forms-api`.
+
+Every change must update both `version.txt` and `CHANGELOG.md`:
+
+- Patch (`1.0.1`): a fix
+- Minor (`1.1.0`): something new that breaks nothing, such as a new form
+- Major (`2.0.0`): a change that breaks existing use, such as renaming a field or URL
+
+A version number already used for different code is not deployed.
 
 Changes to `db/` or `deploy/` are not deployed automatically. Apply them by hand, and
 back up the database before changing its tables.

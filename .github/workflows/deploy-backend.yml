@@ -31,6 +31,7 @@ jobs:
       - name: Build the image
         run: |
           docker build --target api --tag muscat-forms-api:new \
+            --label "org.opencontainers.image.version=$(cat backend/version.txt)" \
             --label "org.opencontainers.image.revision=$GITHUB_SHA" backend
 
       - name: Configure SSH

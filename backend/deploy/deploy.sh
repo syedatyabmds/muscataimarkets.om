@@ -1,7 +1,8 @@
 #!/bin/bash
 # Starts the version of the API received on standard input (a saved Docker image
 # named muscat-forms-api:new). If it does not become healthy, the version that was
-# running before is started again. The deploy key can run this script and nothing else.
+# running before is started again. Each image is tagged with the version in its label.
+# The deploy key can run this script and nothing else.
 set -euo pipefail
 
 APP=muscat-forms-api
@@ -9,7 +10,9 @@ WAIT_SECONDS=45
 MAX_BYTES=$((300 * 1024 * 1024))
 
 stop() { echo "$1" >&2; exit 1; }
+refuse() { docker image rm "$APP:new" >/dev/null; stop "$1"; }
 id() { docker image inspect --format '{{.Id}}' "$1" 2>/dev/null || true; }
+label() { docker image inspect --format "{{index .Config.Labels \"org.opencontainers.image.$2\"}}" "$1"; }
 start() { docker compose up -d --wait --wait-timeout "$WAIT_SECONDS" >/dev/null 2>&1; }
 
 cd "$(dirname "$(readlink -f "$0")")"
@@ -43,8 +46,21 @@ PY
 
 docker load --quiet --input "$archive" >/dev/null
 new=$(id "$APP:new") running=$(id "$APP:latest") older=$(id "$APP:previous")
-[ -n "$running" ] || stop "There is no running version to return to."
-docker tag "$APP:new" "$APP:latest"
+[ -n "$running" ] || refuse "There is no running version to return to."
+
+version=$(label "$APP:new" version)
+[[ $version =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] ||
+  refuse "The image has no valid X.Y.Z version."
+existing=$(id "$APP:$version")
+if [ -n "$existing" ] && [ "$existing" != "$new" ]; then
+  # The same commit sent again is fine: use the image that already has this version.
+  commit=$(label "$APP:new" revision)
+  [ -n "$commit" ] && [ "$commit" = "$(label "$existing" revision)" ] ||
+    refuse "Version $version was already used for different code. Raise backend/version.txt."
+  new=$existing
+fi
+docker tag "$new" "$APP:$version"
+docker tag "$new" "$APP:latest"
 docker image rm "$APP:new" >/dev/null
 
 if start; then
@@ -53,10 +69,10 @@ if start; then
     [ -z "$older" ] || [ "$older" = "$new" ] || [ "$older" = "$running" ] ||
       docker image rm "$older" >/dev/null 2>&1 || true
   fi
-  echo "The new version is running and healthy."
+  echo "Version $version is running and healthy."
 else
   docker tag "$running" "$APP:latest"
-  start || stop "The new version failed, and the one before it is not healthy either. Check the server now."
+  start || stop "Version $version failed, and the one before it is not healthy either. Check the server now."
   [ "$new" = "$older" ] || docker image rm "$new" >/dev/null 2>&1 || true
-  stop "The new version did not become healthy. The one before it is running again."
+  stop "Version $version did not become healthy. The one before it is running again."
 fi
