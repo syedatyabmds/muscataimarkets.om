@@ -42,6 +42,7 @@ jobs:
             -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes" \
             --exclude '.git/' \
             --exclude '.github/' \
+            --exclude '/backend/' \
             --exclude 'README.md' \
             --exclude '.gitignore' \
             ./ "${DEPLOY_USER}@${DEPLOY_HOST}:muscataimarkets.om/"

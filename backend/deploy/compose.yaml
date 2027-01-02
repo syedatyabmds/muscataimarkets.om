@@ -1,0 +1,28 @@
+# The API on the server. Only Caddy can reach it, over the shared web network.
+name: muscat-forms-api
+
+services:
+  api:
+    image: muscat-forms-api:latest
+    container_name: muscat-forms-api
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      PGHOST: postgres-pgvector
+      PGDATABASE: postgresdb
+      PGUSER: forms_api
+      PGPASSWORD: ${FORMS_DB_PASSWORD:?set it in .env}
+    networks: [web]
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    cpus: 0.5
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: "3" }
+
+networks:
+  web:
+    external: true
