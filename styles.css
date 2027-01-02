@@ -1103,6 +1103,8 @@ h1, h2, h3, h4, .display, .display-sm {
   color: var(--bronze-soft);
 }
 
+a.contact-icon[href]:hover { border-color: var(--bronze-soft); }
+
 .whatsapp-btn {
   padding: 0.9rem 1.6rem;
   border-radius: 999px;

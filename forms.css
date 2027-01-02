@@ -39,3 +39,6 @@ fieldset[aria-invalid="true"] .choice { border-color: #ffb4a6; }
 .form-notice { padding: 1rem 1.15rem; border: 1px solid #ffb4a6; border-radius: 0.8rem; background: rgba(255, 180, 166, 0.1); }
 .form-notice a { text-decoration: underline; }
 .btn[disabled] { opacity: 0.6; cursor: wait; }
+
+/* Focus moves here so screen readers announce it; it is not a control. */
+#thank-you:focus { outline: none; }
