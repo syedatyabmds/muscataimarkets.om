@@ -18,6 +18,7 @@ edit it by hand, edit here and deploy.
 │   ├── clients/       # client logos
 │   ├── portfolio/     # project images
 │   └── vendor/        # third-party css/js/fonts
+├── backend/           # forms API; never copied to the website folder
 └── .github/workflows/ # (planned) deploy workflow
 ```
 
@@ -36,7 +37,7 @@ required for changes to take effect.
 Until the workflow exists, deploy manually (from the server):
 
 ```bash
-rsync -az --delete /home/ubuntu/work_area/muscataimarkets.om/ \
+rsync -az --delete --exclude '/backend/' /home/ubuntu/work_area/muscataimarkets.om/ \
   /opt/websites/sites/muscataimarkets.om/
 ```
 
@@ -55,5 +56,5 @@ requirement and merge without waiting, but direct pushes by non-admins are refus
 3. Open a pull request.
 
 Do not put internal notes, prompts, or docs (e.g. `AGENTS.md`, `CLAUDE.md`,
-`notes.txt`) in this repository — everything here is published to the public
-website.
+`notes.txt`) in this repository — everything here except `backend/` is published
+to the public website, and the repository itself is public.

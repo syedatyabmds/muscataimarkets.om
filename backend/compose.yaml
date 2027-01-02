@@ -1,0 +1,45 @@
+# For a laptop only: the API with a throwaway database that is empty at every start.
+name: muscat-forms-local
+
+services:
+  db:
+    image: pgvector/pgvector:pg17 # the same image as the server
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_DB: postgresdb
+      POSTGRES_PASSWORD: ${LOCAL_ADMIN_PASSWORD:?copy .env.example to .env}
+      FORMS_DB_PASSWORD: ${FORMS_DB_PASSWORD:?copy .env.example to .env}
+    volumes:
+      - ./db/role.sql:/docker-entrypoint-initdb.d/1-role.sql:ro
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/2-schema.sql:ro
+    tmpfs: /var/lib/postgresql/data
+    healthcheck:
+      # Over TCP, which Postgres opens only once the setup files have run.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "root", "-d", "postgresdb"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: { context: ., target: api }
+    environment: &database
+      PGHOST: db
+      PGDATABASE: postgresdb
+      PGUSER: forms_api
+      PGPASSWORD: ${FORMS_DB_PASSWORD:?copy .env.example to .env}
+    ports: ["127.0.0.1:8090:8000"]
+    depends_on: { db: { condition: service_healthy } }
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    cpus: 0.5
+
+  test:
+    build: { context: ., target: test }
+    profiles: [test]
+    environment:
+      <<: *database
+      TEST_ADMIN_PASSWORD: ${LOCAL_ADMIN_PASSWORD:?copy .env.example to .env}
+    volumes: ["${WEBSITE_DIR:-..}:/website:ro"]
+    depends_on: { db: { condition: service_healthy } }
